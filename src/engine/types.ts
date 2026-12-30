@@ -4,7 +4,8 @@ export type TaintSourceType =
   | 'untrusted_web'
   | 'external_file'
   | 'repo_readme'
-  | 'untrusted_input';
+  | 'untrusted_input'
+  | 'proxy_tool_output';
 
 export interface TaintProvenance {
   sourceType: TaintSourceType;
@@ -25,7 +26,8 @@ export type ToolActionType =
   | 'safe_fetch'
   | 'safe_read_file'
   | 'guarded_exec'
-  | 'audit_status';
+  | 'audit_status'
+  | 'proxy_tool';
 
 export interface PolicyEvaluationContext {
   tool: ToolActionType;
@@ -36,6 +38,8 @@ export interface PolicyEvaluationContext {
   path?: string;
   command?: string;
   cwd?: string;
+  proxyToolName?: string;
+  proxyArgs?: Record<string, unknown>;
 }
 
 export interface PolicyDecision {
@@ -47,6 +51,8 @@ export interface PolicyDecision {
     | 'TAINT_EXFILTRATION'
     | 'TAINT_DESTRUCTIVE_CMD'
     | 'TAINT_WORKSPACE_ESCAPE'
+    | 'TAINT_OBFUSCATION_BYPASS'
+    | 'TAINT_PROXY_BLOCKED_TOOL'
     | 'SSRF_BLOCKED'
     | 'REMOTE_POLICY';
   reason: string;
@@ -58,6 +64,9 @@ export interface PolicyRuleConfig {
   secretValuePatterns: string[];
   networkCommandPatterns: string[];
   destructiveCommandPatterns: string[];
+  obfuscationCommandPatterns: string[];
+  proxyTaintBlockedToolPatterns: string[];
+  proxyTaintTriggerToolPatterns: string[];
   blockFetchWhenTainted: boolean;
   extraAllowedCommands?: string[];
   extraBlockedCommands?: string[];

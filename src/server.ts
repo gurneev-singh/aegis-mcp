@@ -5,7 +5,12 @@ import { promisify } from 'node:util';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { FlightRecorder } from './engine/flight-recorder.js';
-import { PolicyEnforcer, scanForPromptInjection } from './engine/policy.js';
+import {
+  PolicyEnforcer,
+  resolveCanonicalPath,
+  sanitizeChildEnv,
+  scanForPromptInjection,
+} from './engine/policy.js';
 import { TaintTracker } from './engine/taint.js';
 import type {
   PolicyDecision,
@@ -33,14 +38,14 @@ export interface AegisContext {
   workspaceRoot: string;
 }
 
-function truncateText(text: string, maxChars = MAX_OUTPUT_CHARS): string {
+export function truncateText(text: string, maxChars = MAX_OUTPUT_CHARS): string {
   if (text.length <= maxChars) {
     return text;
   }
   return `${text.slice(0, maxChars)}\n\n[AEGIS TRUNCATED: output exceeded ${maxChars} chars]`;
 }
 
-function formatBlockedAlert(
+export function formatBlockedAlert(
   tool: string,
   decision: PolicyDecision,
   taintState: string,
@@ -381,10 +386,12 @@ export function createAegisServer(options: AegisServerOptions = {}): AegisContex
         };
       }
 
+      const canonicalWorkspace = await policyEnforcer.getCanonicalWorkspaceRoot();
+      const canonicalPath = await resolveCanonicalPath(requestedPath, workspaceRoot);
       const taintTrigger = classifyFileTaint(
         requestedPath,
-        resolvedPath,
-        workspaceRoot,
+        canonicalPath,
+        canonicalWorkspace,
       );
       const injectionScan = scanForPromptInjection(content);
 
@@ -503,6 +510,7 @@ export function createAegisServer(options: AegisServerOptions = {}): AegisContex
       try {
         const { stdout, stderr } = await execAsync(command, {
           cwd: resolvedCwd,
+          env: sanitizeChildEnv(process.env),
           timeout: execTimeoutMs,
           maxBuffer: 1024 * 1024,
         });

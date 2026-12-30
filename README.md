@@ -2,7 +2,13 @@
   <img src="assets/banner.svg" alt="AEGIS-MCP — Deterministic Security Bodyguard for AI Coding Agents" width="820" />
 </p>
 
-**`aegis-mcp`** is a zero-config Model Context Protocol (MCP) security proxy and containment server written in strict TypeScript. It sits between AI coding agents (Claude Code, Codex CLI, Cursor) and external tools, enforcing deterministic **information-flow taint tracking**, a **Secret Shield**, **taint-locked exfiltration & command containment**, and a **SHA-256 hash-chained flight recorder**.
+<p align="center">
+  <a href="https://github.com/gurneev-singh/aegis-mcp/actions/workflows/ci.yml"><img src="https://github.com/gurneev-singh/aegis-mcp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20-34d399?style=flat-square" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/license-MIT-38bdf8?style=flat-square" alt="MIT License" />
+</p>
+
+**`aegis-mcp`** is a zero-config Model Context Protocol (MCP) security firewall and containment server written in strict TypeScript. Drop it in front of **any** existing MCP server (`wrap` mode), auto-protect your IDE configs (`protect`), or run its 4 hardened standalone tools—enforcing deterministic **information-flow taint tracking**, a **Secret Shield**, **anti-bypass containment**, and a **SHA-256 hash-chained flight recorder**.
 
 ---
 
@@ -21,12 +27,33 @@ flowchart LR
 ```
 
 ### How It Stops Indirect Prompt Injection
-1. **Information-Flow Taint Tracking (`src/engine/taint.ts`)**: Sessions start `CLEAN`. The moment the agent reads an untrusted webpage (`safe_fetch`), external file, or repository README (`safe_read_file`), the session transitions to `TAINTED` with provenance metadata (`untrusted_web`, `external_file`, `repo_readme`). Resetting requires either a fresh session or a human-approved `reset_session_taint` token (`AEGIS_RESET_TOKEN`).
-2. **Deterministic Policy Enforcer (`src/engine/policy.ts`)**:
-   - **Secret / Credential Shield (Always On):** Blocks `.env`, `.env.*`, `.ssh/`, `id_rsa`, `credentials.json`, and API key regexes (`sk-ant-...`, `sk-...`, `ghp_...`, `AKIA...`) regardless of taint state.
-   - **Taint-Locked Containment:** While `TAINTED`, deterministically blocks outbound network calls (`curl`, `wget`, `fetch`, `http_request`), destructive shell commands (`rm -rf`, `chmod`, `sudo`, `git push --force`), and writes outside the workspace—even if the LLM was hijacked by hidden instructions.
+1. **Information-Flow Taint Tracking (`src/engine/taint.ts`)**: Sessions start `CLEAN`. The moment the agent reads an untrusted webpage (`safe_fetch`), external file, repository README (`safe_read_file`), or untrusted downstream MCP output (`wrap` mode), the session transitions to `TAINTED` with provenance metadata (`untrusted_web`, `external_file`, `repo_readme`, `proxy_tool_output`). Resetting requires either a fresh session or a human-approved `reset_session_taint` token (`AEGIS_RESET_TOKEN`).
+2. **Deterministic Policy & Anti-Bypass Enforcer (`src/engine/policy.ts`)**:
+   - **Secret / Credential Shield (Always On):** Blocks `.env`, `.env.*`, `.ssh/`, `id_rsa`, `credentials.json`, API key regexes (`sk-ant-...`, `sk-...`, `ghp_...`, `AKIA...`), and **symlinks** resolving to sensitive files via `fs.realpath()`—and redacts any secrets leaked in tool outputs before the LLM sees them.
+   - **Environment Scrubbing:** Strips sensitive env vars (`*_KEY`, `*_TOKEN`, `*_SECRET`, `AWS_*`, `DATABASE_URL`, etc.) from `guarded_exec` child processes.
+   - **Taint-Locked Containment:** While `TAINTED`, deterministically blocks outbound network calls (`curl`, `wget`, `fetch`, `http_request`), obfuscation/eval bypasses (`base64 -d | sh`, `powershell -enc`, `bash -c`, `$IFS`), destructive commands (`rm -rf`, `chmod`, `sudo`, `git push --force`), outbound/destructive proxied tools (`http_post`, `send_*`, `delete_*`), and writes outside the workspace.
    - **Open-Core `PolicyProvider`:** Uses zero-config defaults (or `.aegis/policy.json` / `.aegis/policy.yaml`) today, and exposes a clean `PolicyProvider` interface so a remote cloud policy engine can plug in without refactoring.
 3. **Tamper-Proof Black-Box Flight Recorder (`src/engine/flight-recorder.ts`)**: Every tool call, taint state, verdict (`ALLOW` / `BLOCK`), reason, and previous SHA-256 hash is chained into `.aegis/flight-log.jsonl`.
+
+---
+
+## Universal MCP Firewall (`wrap` & `protect`)
+
+Wrap **any** existing stdio MCP server (Filesystem, GitHub, Postgres, Playwright, Slack) without changing your workflow:
+
+```bash
+# Wrap any single MCP server on the fly
+npx -y aegis-mcp wrap -- npx -y @modelcontextprotocol/server-filesystem .
+
+# Auto-wrap all servers in .cursor/mcp.json, .mcp.json, .vscode/mcp.json
+npx -y aegis-mcp protect
+
+# Preview changes first, or include global ~/.cursor/mcp.json & ~/.claude.json
+npx -y aegis-mcp protect --dry-run --global
+
+# Cleanly unwrap back to your original config
+npx -y aegis-mcp unprotect
+```
 
 ---
 
@@ -68,23 +95,31 @@ Add to `.cursor/mcp.json` (or global Cursor MCP settings):
 
 ---
 
-## Cryptographic Flight-Log Verification
+## Cryptographic Flight-Log Verification & Visual Inspector
 
-Verify the integrity of `.aegis/flight-log.jsonl` at any time:
+Verify the integrity of `.aegis/flight-log.jsonl` or view the interactive timeline at any time:
 
 ```bash
+# Verify SHA-256 hash chain (exit 0 = VALID, exit 1 = TAMPER DETECTED)
 npx aegis-mcp verify .aegis/flight-log.jsonl
+
+# Visual timeline & hash-chain tree in your terminal
+npx aegis-mcp inspect
+
+# Export self-contained interactive HTML report (.aegis/flight-report.html)
+npx aegis-mcp inspect --html
 ```
 
 If every entry matches its SHA-256 chain link from genesis, Aegis exits `0` and prints `VALID hash chain`. If even **1 byte** (a timestamp, verdict, argument, or hash) was modified, Aegis exits `1` and pinpoints the exact broken line with `TAMPER DETECTED`.
 
 ---
 
-## Run the Interactive "Hack Blocked" Demo
+## Run Tests & Interactive "Hack Blocked" Demo
 
 ```bash
 npm install
 npm run build
+npm test
 node examples/demo-attack.mjs
 ```
 
