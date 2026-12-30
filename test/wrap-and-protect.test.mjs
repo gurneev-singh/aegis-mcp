@@ -32,7 +32,7 @@ test('Universal wrap proxy secures an arbitrary downstream MCP stdio server', as
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [cliPath, 'wrap', '--', process.execPath, mockServerPath],
-    cwd: tmpDir,
+    cwd: repoRoot,
     env: {
       ...process.env,
       AEGIS_WORKSPACE: tmpDir,
@@ -133,7 +133,7 @@ test('Universal wrap proxy secures an arbitrary downstream MCP stdio server', as
     assert.equal(verified.totalEntries, 7);
   } finally {
     await client.close();
-    await fs.rm(tmpDir, { recursive: true, force: true });
+    await fs.rm(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });
 

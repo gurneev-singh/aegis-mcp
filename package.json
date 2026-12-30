@@ -29,7 +29,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test test/security-engine.test.mjs test/wrap-and-protect.test.mjs test/redteam-bypasses.test.mjs",
     "start": "node dist/cli.js",
     "verify": "node dist/cli.js verify .aegis/flight-log.jsonl",
     "demo": "node examples/demo-attack.mjs"
