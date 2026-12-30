@@ -114,7 +114,7 @@ export async function runWrapProxy(options: WrapProxyOptions): Promise<void> {
   });
 
   const downstreamClient = new Client(
-    { name: 'aegis-mcp-proxy-client', version: '2.0.0' },
+    { name: 'aegis-mcp-proxy-client', version: '2.0.1' },
     { capabilities: {} },
   );
 
@@ -123,7 +123,7 @@ export async function runWrapProxy(options: WrapProxyOptions): Promise<void> {
   const downstreamCaps = downstreamClient.getServerCapabilities();
 
   const upstreamServer = new Server(
-    { name: 'aegis-mcp-proxy', version: '2.0.0' },
+    { name: 'aegis-mcp-proxy', version: '2.0.1' },
     {
       capabilities: {
         tools: {},
