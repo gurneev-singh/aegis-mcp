@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="210" viewBox="0 0 820 210" role="img" aria-label="aegis-mcp — Deterministic Security Bodyguard for AI Coding Agents">
+  <defs>
+    <linearGradient id="aegisGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#30363d" />
+      <stop offset="50%" stop-color="#1f6feb" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#30363d" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="208" rx="12" fill="#0d1117" stroke="url(#borderGrad)" stroke-width="1.5" />
+
+  <!-- Terminal window chrome -->
+  <circle cx="24" cy="22" r="5" fill="#ff5f56" />
+  <circle cx="42" cy="22" r="5" fill="#ffbd2e" />
+  <circle cx="60" cy="22" r="5" fill="#27c93f" />
+  <text x="410" y="26" text-anchor="middle" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" letter-spacing="1.2">MCP STDIO SECURITY PROXY &amp; TAINT CONTAINMENT</text>
+
+  <!-- Centered 70-char ASCII art (630px wide at 15px monospace, 95px margin on both sides) -->
+  <g fill="url(#aegisGrad)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" text-anchor="start">
+    <text x="95" y="68">&#160;&#160;&#160;&#160;_&#160;&#160;&#160;&#160;&#160;&#160;_____&#160;&#160;&#160;&#160;____&#160;&#160;&#160;___&#160;&#160;&#160;____&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;__&#160;&#160;__&#160;&#160;&#160;&#160;____&#160;&#160;&#160;____&#160;&#160;</text>
+    <text x="95" y="87">&#160;&#160;&#160;/&#160;\&#160;&#160;&#160;&#160;|&#160;____|&#160;&#160;/&#160;___|&#160;|_&#160;_|&#160;/&#160;___|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;&#160;\/&#160;&#160;|&#160;&#160;/&#160;___|&#160;|&#160;&#160;_&#160;\&#160;</text>
+    <text x="95" y="106">&#160;&#160;/&#160;_&#160;\&#160;&#160;&#160;|&#160;&#160;_|&#160;&#160;&#160;|&#160;|&#160;&#160;_&#160;&#160;&#160;|&#160;|&#160;&#160;\___&#160;\&#160;&#160;&#160;___&#160;&#160;|&#160;|\/|&#160;|&#160;|&#160;|&#160;&#160;&#160;&#160;&#160;|&#160;|_)&#160;|</text>
+    <text x="95" y="125">&#160;/&#160;___&#160;\&#160;&#160;|&#160;|___&#160;&#160;|&#160;|_|&#160;|&#160;&#160;|&#160;|&#160;&#160;&#160;___)&#160;|&#160;|___|&#160;|&#160;|&#160;&#160;|&#160;|&#160;|&#160;|___&#160;&#160;|&#160;&#160;__/&#160;</text>
+    <text x="95" y="144">/_/&#160;&#160;&#160;\_\&#160;|_____|&#160;&#160;\____|&#160;|___|&#160;|____/&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|_|&#160;&#160;|_|&#160;&#160;\____|&#160;|_|&#160;&#160;&#160;&#160;</text>
+  </g>
+
+  <!-- Centered subtitle -->
+  <text x="410" y="180" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="0.4">Deterministic Security Bodyguard for AI Coding Agents</text>
+</svg>
