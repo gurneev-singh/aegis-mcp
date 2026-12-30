@@ -1,9 +1,11 @@
 ```text
-   ___   __________ _________      __  _________ ____ 
-  / _ | / __/ ___/  _/ __/___     /  |/  / ___/ _ \
- / __ |/ _// (_ // /_\ \/___/    / /|_/ / /__/ ___/
-/_/ |_/___/\___/___/___/        /_/  /_/\___/_/    
-  Deterministic Security Bodyguard for AI Coding Agents
+    _      _____    ____   ___   ____          __  __    ____   ____
+   / \    | ____|  / ___| |_ _| / ___|        |  \/  |  / ___| |  _ \
+  / _ \   |  _|   | |  _   | |  \___ \   ___  | |\/| | | |     | |_) |
+ / ___ \  | |___  | |_| |  | |   ___) | |___| | |  | | | |___  |  __/
+/_/   \_\ |_____|  \____| |___| |____/        |_|  |_|  \____| |_|
+
+        Deterministic Security Bodyguard for AI Coding Agents
 ```
 
 **`aegis-mcp`** is a zero-config Model Context Protocol (MCP) security proxy and containment server written in strict TypeScript. It sits between AI coding agents (Claude Code, Codex CLI, Cursor) and external tools, enforcing deterministic **information-flow taint tracking**, a **Secret Shield**, **taint-locked exfiltration & command containment**, and a **SHA-256 hash-chained flight recorder**.
