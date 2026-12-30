@@ -1,0 +1,45 @@
+{
+  "name": "aegis-mcp",
+  "version": "1.0.0",
+  "description": "Zero-config Model Context Protocol (MCP) security proxy and containment server for AI coding agents",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "aegis-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js",
+    "verify": "node dist/cli.js verify .aegis/flight-log.jsonl",
+    "demo": "node examples/demo-attack.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "ai-agents",
+    "prompt-injection",
+    "taint-tracking",
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
