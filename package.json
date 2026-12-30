@@ -1,5 +1,5 @@
 {
-  "name": "aegis-mcp",
+  "name": "aegis-firewall",
   "version": "2.0.0",
   "description": "Zero-config Model Context Protocol (MCP) security proxy and containment server for AI coding agents",
   "license": "MIT",
@@ -7,7 +7,16 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
+    "aegis-firewall": "dist/cli.js",
     "aegis-mcp": "dist/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gurneev-singh/aegis-mcp.git"
+  },
+  "homepage": "https://github.com/gurneev-singh/aegis-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/gurneev-singh/aegis-mcp/issues"
   },
   "files": [
     "dist",

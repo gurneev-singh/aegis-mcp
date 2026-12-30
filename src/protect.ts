@@ -36,7 +36,11 @@ export interface ProtectSummary {
 
 export function isAegisServerName(name: string): boolean {
   const lower = name.toLowerCase();
-  return lower === 'aegis' || lower === 'aegis-mcp';
+  return (
+    lower === 'aegis' ||
+    lower === 'aegis-mcp' ||
+    lower === 'aegis-firewall'
+  );
 }
 
 export function isWrappedEntry(entry: McpServerConfigEntry): boolean {
@@ -49,10 +53,18 @@ export function isWrappedEntry(entry: McpServerConfigEntry): boolean {
     return false;
   }
   const cmdBase = path.basename(entry.command).toLowerCase();
-  if (cmdBase.startsWith('aegis-mcp')) {
+  if (cmdBase.startsWith('aegis-mcp') || cmdBase.startsWith('aegis-firewall')) {
     return true;
   }
-  return entry.args.some((arg) => arg === 'aegis-mcp' || arg.endsWith('/aegis-mcp') || arg.endsWith('\\aegis-mcp'));
+  return entry.args.some(
+    (arg) =>
+      arg === 'aegis-firewall' ||
+      arg.endsWith('/aegis-firewall') ||
+      arg.endsWith('\\aegis-firewall') ||
+      arg === 'aegis-mcp' ||
+      arg.endsWith('/aegis-mcp') ||
+      arg.endsWith('\\aegis-mcp'),
+  );
 }
 
 export function wrapServerEntry(
@@ -65,7 +77,7 @@ export function wrapServerEntry(
   return {
     ...entry,
     command: 'npx',
-    args: ['-y', 'aegis-mcp', 'wrap', '--', entry.command, ...originalArgs],
+    args: ['-y', 'aegis-firewall', 'wrap', '--', entry.command, ...originalArgs],
   };
 }
 

@@ -175,7 +175,7 @@ test('protectConfigs and unprotectConfigs wrap and unwrap MCP JSON configs clean
       command: 'npx',
       args: [
         '-y',
-        'aegis-mcp',
+        'aegis-firewall',
         'wrap',
         '--',
         'npx',

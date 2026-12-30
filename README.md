@@ -43,16 +43,16 @@ Wrap **any** existing stdio MCP server (Filesystem, GitHub, Postgres, Playwright
 
 ```bash
 # Wrap any single MCP server on the fly
-npx -y aegis-mcp wrap -- npx -y @modelcontextprotocol/server-filesystem .
+npx -y aegis-firewall wrap -- npx -y @modelcontextprotocol/server-filesystem .
 
 # Auto-wrap all servers in .cursor/mcp.json, .mcp.json, .vscode/mcp.json
-npx -y aegis-mcp protect
+npx -y aegis-firewall protect
 
 # Preview changes first, or include global ~/.cursor/mcp.json & ~/.claude.json
-npx -y aegis-mcp protect --dry-run --global
+npx -y aegis-firewall protect --dry-run --global
 
 # Cleanly unwrap back to your original config
-npx -y aegis-mcp unprotect
+npx -y aegis-firewall unprotect
 ```
 
 ---
@@ -61,12 +61,12 @@ npx -y aegis-mcp unprotect
 
 ### Claude Code
 ```bash
-claude mcp add aegis -- npx -y aegis-mcp
+claude mcp add aegis -- npx -y aegis-firewall
 ```
 
 ### OpenAI Codex CLI
 ```bash
-codex mcp add aegis -- npx -y aegis-mcp
+codex mcp add aegis -- npx -y aegis-firewall
 ```
 
 ### Cursor
@@ -74,9 +74,9 @@ Add to `.cursor/mcp.json` (or global Cursor MCP settings):
 ```json
 {
   "mcpServers": {
-    "aegis-mcp": {
+    "aegis-firewall": {
       "command": "npx",
-      "args": ["-y", "aegis-mcp"]
+      "args": ["-y", "aegis-firewall"]
     }
   }
 }
@@ -101,13 +101,13 @@ Verify the integrity of `.aegis/flight-log.jsonl` or view the interactive timeli
 
 ```bash
 # Verify SHA-256 hash chain (exit 0 = VALID, exit 1 = TAMPER DETECTED)
-npx aegis-mcp verify .aegis/flight-log.jsonl
+npx aegis-firewall verify .aegis/flight-log.jsonl
 
 # Visual timeline & hash-chain tree in your terminal
-npx aegis-mcp inspect
+npx aegis-firewall inspect
 
 # Export self-contained interactive HTML report (.aegis/flight-report.html)
-npx aegis-mcp inspect --html
+npx aegis-firewall inspect --html
 ```
 
 If every entry matches its SHA-256 chain link from genesis, Aegis exits `0` and prints `VALID hash chain`. If even **1 byte** (a timestamp, verdict, argument, or hash) was modified, Aegis exits `1` and pinpoints the exact broken line with `TAMPER DETECTED`.
